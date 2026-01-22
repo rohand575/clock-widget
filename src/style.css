@@ -1,0 +1,320 @@
+/* ============================================
+   Clock Widget - Glassmorphic Design System
+   ============================================ */
+
+/* Reset and base */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color tokens */
+  --glass-bg: rgba(20, 20, 30, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --accent: #00d4ff;
+  --accent-glow: rgba(0, 212, 255, 0.3);
+  --timer-active: #4ade80;
+  --timer-paused: #facc15;
+  
+  /* Typography */
+  --font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", "Fira Code", monospace;
+  --font-size-time: 2.5rem;
+  --font-size-timer: 2rem;
+  
+  /* Spacing */
+  --radius: 16px;
+  --padding: 20px 28px;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-mono);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Main widget container */
+#widget {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--padding);
+  
+  /* Glassmorphism */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  /* Border glow effect */
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 var(--glass-highlight);
+  
+  /* Smooth transitions for show/hide */
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Time display */
+#time-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#clock {
+  font-size: var(--font-size-time);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px var(--accent-glow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timer display */
+#timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#timer-display.hidden {
+  display: none;
+}
+
+#timer {
+  font-size: var(--font-size-timer);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+#timer:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#timer.hidden {
+  display: none;
+}
+
+#timer.running {
+  color: var(--timer-active);
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+}
+
+#timer.paused {
+  color: var(--timer-paused);
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+}
+
+#timer.finished {
+  color: #f87171;
+  text-shadow: 0 0 25px rgba(248, 113, 113, 0.5);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Timer input field */
+#timer-input {
+  font-size: var(--font-size-timer);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+
+  width: 110px;
+  padding: 4px 8px;
+  text-align: center;
+
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+
+  outline: none;
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: all 0.2s ease;
+}
+
+#timer-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+#timer-input.error {
+  border-color: #f87171;
+  box-shadow: 0 0 15px rgba(248, 113, 113, 0.4);
+  animation: shake 0.3s ease;
+}
+
+#timer-input.hidden {
+  display: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Timer controls */
+#timer-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#timer-controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#timer-controls button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+#timer-controls button:active {
+  transform: scale(0.95);
+}
+
+/* Close button */
+#btn-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#btn-close:hover {
+  opacity: 1;
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+#btn-close:active {
+  transform: scale(0.9);
+}
+
+/* Mode indicator */
+#mode-indicator {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+}
+
+#btn-mode {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0.5;
+}
+
+#btn-mode:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Hide timer display when in clock mode */
+#widget.clock-mode #timer-display {
+  display: none;
+}
+
+#widget.clock-mode #time-display {
+  display: flex;
+}
+
+/* Hide clock display when in timer mode */
+#widget.timer-mode #time-display {
+  display: none;
+}
+
+#widget.timer-mode #timer-display {
+  display: flex;
+}
+
+/* Prevent text selection during drag */
+[data-tauri-drag-region] {
+  cursor: grab;
+}
+
+[data-tauri-drag-region]:active {
+  cursor: grabbing;
+}
+
+/* Focus states for accessibility */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Animation for widget appearing */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#widget {
+  animation: fadeIn 0.2s ease-out;
+}

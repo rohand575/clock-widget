@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock Widget</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="widget" data-tauri-drag-region>
+      <button id="btn-close" title="Close (Ctrl+Shift+T to reopen)">✕</button>
+      <div id="time-display" data-tauri-drag-region>
+        <span id="clock" data-tauri-drag-region>--:--:--</span>
+      </div>
+      <div id="timer-display" class="hidden" data-tauri-drag-region>
+        <span id="timer" data-tauri-drag-region title="Click to edit">25:00</span>
+        <input type="text" id="timer-input" class="hidden" placeholder="MM:SS" maxlength="5" />
+        <div id="timer-controls" data-tauri-drag-region>
+          <button id="btn-start" title="Start/Pause (Space)">▶</button>
+          <button id="btn-reset" title="Reset (Ctrl+Shift+R)">↺</button>
+        </div>
+      </div>
+      <div id="mode-indicator" data-tauri-drag-region>
+        <button id="btn-mode" title="Toggle Mode (Click)">⏱</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
